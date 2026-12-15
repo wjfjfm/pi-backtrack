@@ -1,4 +1,4 @@
-import { Type, type Static } from "@earendil-works/pi-ai";
+import { Type, type Static } from "typebox";
 import { parameterDescriptions } from "./tool-description.js";
 
 export const backtrackParameters = Type.Object({

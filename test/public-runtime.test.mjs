@@ -619,7 +619,7 @@ test('tree navigation restores policy branches without reviving removed tool bod
 
 test('native tree summary can revisit folded history and carry the backtrack handoff',async t=>{
  const host=await fixture(t,(n,context)=>{
-  if(n===1)return [{type:'thinking',thinking:'FOLDED_REASONING'},call('probe','hidden')];
+  if(n===1)return [{type:'thinking',thinking:'FOLDED_REASONING'},text('FOLDED_TEXT'),call('probe','hidden')];
   if(n===2)return [call('backtrack','fold',{checkpoint:1,message:'TREE_HANDOFF'})];
   const visible=JSON.stringify(context.messages);
   if(n===3){
@@ -628,8 +628,8 @@ test('native tree summary can revisit folded history and carry the backtrack han
    return [text('Done')];
   }
   if(n===4){
-   // Tree reviews the raw branch, like native compact/tree, not the working context.
-   assert.match(visible,/FOLDED_REASONING/);
+   // Tree reviews raw text, not the working context. Newer hosts omit thinking.
+   assert.match(visible,/FOLDED_TEXT/);
    assert.match(visible,/TREE_HANDOFF/); // Available through the original tool arguments.
    assert.doesNotMatch(visible,/SECRET_TOOL_BODY/); // Native branch summaries skip tool results.
    return [text('TREE_SUMMARY TREE_HANDOFF')];

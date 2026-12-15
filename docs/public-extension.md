@@ -1,6 +1,6 @@
 # Public-extension runtime and deployment
 
-Targets unmodified Pi **0.99.1**, Node **≥22.19.0**. No host patch is installed. Development and release packaging use the primary checkout on `main`.
+Compatibility baseline: Pi **1.0**, Node **≥22.19.0**. No exact-version allowlist or host patch. Required public APIs, not release labels, determine compatibility. The SDK/CLI suite is exercised against 1.0.0, 1.0.4, 1.3.0, 1.4.0 and 1.5.0; this is test coverage, not an upper version bound. Development and release packaging use the primary checkout on `main`.
 
 ## Runtime contract
 
